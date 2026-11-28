@@ -1,0 +1,12 @@
+[Desktop Entry]
+
+Type=Application
+Version=4.7.2
+Name=Godot .NET 4.7.2
+Path=/home/sasank/Godot/GodotNET4_7_2/
+Exec=/home/sasank/Godot/GodotNET4_7_2/Godot_v4.7.2.x86_64
+Icon=/home/sasank/Godot/icon_color.png
+Terminal=false
+Categories=Development;Game;
+Comment=
+StartupNotify=false

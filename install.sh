@@ -22,12 +22,11 @@ sh ~/Downloads/themes/Everforest-GTK-Theme/themes/install.sh --theme all
 echo "Copying Config and Desktop Files"
 # add .desktop files
 mkdir ~/.local/share/applications
-cp desktop/aseprite.desktop ~/.local/share/applications/
-cp desktop/godot4_1.desktop ~/.local/share/applications/
-cp desktop/godot4_3.desktop ~/.local/share/applications/
+cp -r desktop/* ~/.local/share/applications/
 
 # copy .config files
 cp config/wezterm.lua ~/.wezterm.lua
 cp scripts/theme_toggle.sh ~/theme_toggle.sh
 cp config/dircolors ~/.dircolors
 cp config/zshrc ~/.zshrc
+cp -r config/nvim ~/.config/.

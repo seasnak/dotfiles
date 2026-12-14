@@ -7,33 +7,64 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "disable_ai": true,
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "auto_update_extensions": {
+    "everforest": false
+  },
   "telemetry": {
     "metrics": false,
     "diagnostics": false
   },
   "vim_mode": true,
-  "ui_font_size": 16,
-  "buffer_font_size": 17.0,
+  "buffer_font_family": "0xProto Nerd Font Mono",
+  "ui_font_size": 18.0,
+  "buffer_font_size": 18.0,
   "theme": {
     "mode": "system",
-    "light": "Gruvbox Dark Hard",
-    "dark": "Gruvbox Dark Hard"
+    "dark": "Everforest Dark Medium",
+    "light": "Everforest Light Medium",
   },
   // "preferred_line_length": 84,
   "soft_wrap": "editor_width",
 
-  // godot
   "lsp": {
+    // godot
     "omnisharp": {
       "binary": {
-        "path": "/home/sasank/LSP/omnisharp/OmniSharp",
-        "arguments": ["-lsp"]
+        "path": "/home/sasank/LSP/omnisharp-roslyn/OmniSharp"
+        //   "arguments": ["-lsp"]
       }
     },
     "rust-analyzer": {
       "initialization_options": {
         "cargo": {
           "features": "all"
+        }
+      }
+    },
+    "texlab": {
+      "settings": {
+        "texlab": {
+          "build": {
+            "onSave": false
+          }
         }
       }
     }
@@ -52,3 +83,4 @@
     }
   }
 }
+

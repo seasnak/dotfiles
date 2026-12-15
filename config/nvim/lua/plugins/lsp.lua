@@ -1,13 +1,13 @@
 return {
-  "neovim/nvim-lspconfig",
-  opts = {
-    diagnostics = {
-      virtual_text = false,
-      underline = true,
-      signs = true,
+    "neovim/nvim-lspconfig",
+    opts = {
+        diagnostics = {
+            virtual_text = false,
+            underline = true,
+            signs = true,
+        },
+        inlay_hints = {
+            enabled = false,
+        },
     },
-    inlay_hints = {
-      enabled = false,
-    },
-  },
 }

@@ -5,7 +5,10 @@ local map = LazyVim.safe_keymap_set
 
 -- disable ctrl+/ terminal
 vim.keymap.del({ "n", "t" }, "<C-/>")
-vim.keymap.del({ "n", "t"}, "<C-_>")
+vim.keymap.del({ "n", "t" }, "<C-_>")
+
+-- terminal settings
+map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "[T]erminal [E]scape" })
 
 -- terminal menu
 map("n", "<leader>tt", function()
@@ -18,7 +21,10 @@ map("n", "<leader>th", function()
     require("toggleterm").toggle(0, nil, nil, "horizontal")
 end, { desc = "[T]erminal ([H]orizontal)" })
 
+-- groups
 LazyVim.on_load("which-key.nvim", function()
-    require("which-key").add({ { "<leader>t", group = "Terminal" } }
-    )
+    require("which-key").add({
+        { "<leader>t", group = "terminal" },
+        -- { "<leader>a", group = "annotations", icon = "󰙆" }
+    })
 end)

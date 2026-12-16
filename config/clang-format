@@ -123,7 +123,7 @@ IntegerLiteralSeparator:
   Hex: -1
 
 
-NamespaceIndentation: All
+NamespaceIndentation: Inner # Opts: None, Inner, All, NonAnonymous
 
 # opts: Leave, Upper, Lower
 NumericLiteralCase:
@@ -148,7 +148,7 @@ PackParameters:
 # AlignAfterOpenBracket: true
 
 # Opts: Left, Right, Middle
-PointerAlignment: Right
+PointerAlignment: Left
 ReferenceAlignment: Right
 
 # Opts: OwnLine, OwnLineWithBrace, WithPreceding, WithFollowing, SingleLine

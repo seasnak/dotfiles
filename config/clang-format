@@ -1,38 +1,62 @@
+# -------------------------------
+# --- seasnak's .clang-format ---
+# -------------------------------
+# clang-format version: 23.1.7
+#
+#  NOTE: Add the following around blocks of code you don't want to autoformat:
+#  // clang-format off
+#  ...code unaffected by clang-format ...
+#  // clang-format on
+#
+# ------------------------------
+
 DisableFormat: false # toggle to false if you want to disable autoformatting
 
-BasedOnStyle: LLVM
-# Standard: latest # Opts: c++03, c++11, c++14, c++17, c++20, c++23, c++26, latest, auto
+# -----------------------------------------
+# --- Configurable Format Style Options ---
+# -----------------------------------------
+#  WARN: Styles are applied before custom config options. If you want to apply a style consider making a new .clang-format
+
+# BasedOnStyle: LLVM # Opts: LLVM, Google, Chromium, Mozilla, WebKit, Microsoft, GNU, InheritParentConfig, InheritParentConfig=<directory-path>
+# Standard: c++26 # Opts: c++03, c++11, c++14, c++17, c++20, c++23, c++26, latest, auto
+#  WARN: Latest option can cause clang-format error if clang-format can't detect c++ version. Specifying c++ version is better.
+ColumnLimit: 120
 
 AccessModifierOffset: -4
 
 AlignAfterOpenBracket: true
 
-# Allows putting parameters on a separate line to the function declaration
 AllowAllParametersOfDeclarationOnNextLine: true
 
-# If a function call or braced initializer list doesn't fit on a line, allow putting all arguments onto the next line
 AllowAllArgumentsOnNextLine: true
 
-# allows one line blocks/functions (options: Never, Empty, Always)
+# Opts: Never, Empty, Always
 AllowShortBlocksOnASingleLine: Always
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortLambdasOnASingleLine: All
 AllowShortRecordOnASingleLine: Empty
 
-# allows one line if statements
-# options: Never, WithoutElse, OnlyFirstIf, AllIfAndElse
-AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortIfStatementsOnASingleLine: WithoutElse # Opts: Never, WithoutElse, OnlyFirstIf, AllIfAndElse
 
-# allow one line cases
 AllowShortCaseExpressionOnASingleLine: true
 AllowShortCaseLabelsOnASingleLine: true
 AllowShortCompoundRequirementOnASingleLine: true
 
-BreakBeforeBraces: Custom
-BraceWrapping:
+
+# Opts: Always, Leave, LeaveAll, Never
+BreakAfterAttributes: Leave
+BreakAfterOpenBracketBracedList: true
+BreakAfterOpenBracketFunction: true
+BreakAfterOpenBracketIf: true
+BreakAfterOpenBracketLoop: true
+BreakAfterOpenBracketSwitch: true
+BreakAfterReturnType: Automatic # 
+
+BreakBeforeBraces: Custom # Opts: Attach, Linux, Mozilla, Stroustrup, Allman, Whitesmiths, GNU, WebKit, Custom
+BraceWrapping: # Only applies if above is set to "Custom"
   AfterCaseLabel: false
   AfterClass: false
-  AfterControlStatement: Always
+  AfterControlStatement: Always # Opts: Always, MultiLine, Never
   AfterEnum: true
   AfterFunction: true
   AfterNamespace: false
@@ -48,19 +72,6 @@ BraceWrapping:
   SplitEmptyFunction: false
   SplitEmptyRecord: false
   SplitEmptyNamespace: true
-
-# options: (Always, Leave, LeaveAll, Never)
-BreakAfterAttributes: Leave
-
-# 
-BreakAfterOpenBracketBracedList: true
-BreakAfterOpenBracketFunction: true
-BreakAfterOpenBracketIf: true
-BreakAfterOpenBracketLoop: true
-BreakAfterOpenBracketSwitch: true
-BreakAfterReturnType: Automatic
-
-#
 BreakBeforeCloseBracketBracedList: true
 BreakBeforeCloseBracketFunction: true
 BreakBeforeCloseBracketIf: true
@@ -77,7 +88,11 @@ BreakArrays: false
 BreakBeforeBinaryOperators: None # options: None, NonAssignment, All
 BreakBeforeTernaryOperators: true
 BreakBinaryOperations:
-  Default: Never
+  Default: Never # Opts: Never, OnePerLine, RespectPrecedence
+  # PerOperator: # Parameters that don't follow "Default" mode
+  #   Operators: ['&&', '||']
+  #   Style: OnePerLine
+  #   MinChainLength: 3
 
 # opts: BeforeColon, BeforeComma, AfterColon, AfterComma
 BreakConstructorInitializers: AfterColon
@@ -169,7 +184,7 @@ SortIncludes:
 
 # SpaceAfterCSyleCast: true
 SpaceAfterLogicalNot: false
-SpaceAfterOperatorKeyword: true
+SpaceAfterOperatorKeyword: false
 SpaceAfterTemplateKeyword: false
 
 # Opts: Default, Before, After, Both
@@ -182,26 +197,26 @@ SpaceBeforeCtorInitializerColon: true
 SpaceBeforeEnumUnderlyingTypeColon: false
 SpaceBeforeInheritanceColon: true
 SpaceBeforeJsonColon: false
-SpaceBeforeParens: ControlStatements #Opts: ControlStatements, ControlStatementsExceptControlMacros, NonEmptyParentheses, Always, Custom
-# SpaceBeforeParensOptions: # Uncomment if above is set to Custom
-#   AfterControlStatements:
-#   AfterForeachMacros
-#   AfterFunctionDeclarationName:
-#   AfterFunctionDefinitionName:
-#   AfterIfMacros:
-#   AfterNot:
-#   AfterOverloadedOperator:
-#   AfterPlacementOperator:
-#   AfterRequiresInClause:
-#   AfterRequiresInExpression:
-#   BeforeNonEmptyParentheses
+SpaceBeforeParens: Custom #Opts: ControlStatements, ControlStatementsExceptControlMacros, NonEmptyParentheses, Always, Custom
+SpaceBeforeParensOptions: # Uncomment if above is set to Custom
+  AfterControlStatements: true
+  AfterForeachMacros: true
+  AfterFunctionDeclarationName: false
+  AfterFunctionDefinitionName: false
+  AfterIfMacros: true
+  AfterNot: false
+  AfterOverloadedOperator: false
+  AfterPlacementOperator: true
+  AfterRequiresInClause: false
+  AfterRequiresInExpression: false
+  BeforeNonEmptyParentheses: false
 
 SpaceBeforeRangeBasedForLoopColon: false
 SpaceBeforeSquareBrackets: false
 SpaceInEmptyBraces: Never # Opts: Always, Block, Never
-# SpacesBeforeTrailingComments: 0
+SpacesBeforeTrailingComments: 1
 SpacesInAngles: Never # Opts: Never, Always, Leave
-# SpacesInBlockComments: Leave # Opts: Never, Always
+# SpacesInBlockComments: Always # Opts: Never, Always, Leave
 SpacesInContainerLiterals: true
 SpacesInLineCommentPrefix:
   Minimum: 1
